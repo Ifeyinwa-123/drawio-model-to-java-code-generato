@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1">
+    <mxGraphModel>
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- CLASSES -->
+
+        <mxCell id="u1" value="University" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="u2" value="Student" vertex="1" parent="1">
+          <mxGeometry x="100" y="150" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="u3" value="Professor" vertex="1" parent="1">
+          <mxGeometry x="500" y="150" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="u4" value="Course" vertex="1" parent="1">
+          <mxGeometry x="300" y="200" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="u5" value="Department" vertex="1" parent="1">
+          <mxGeometry x="300" y="350" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="u6" value="Enrollment" vertex="1" parent="1">
+          <mxGeometry x="100" y="300" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="u7" value="Transcript" vertex="1" parent="1">
+          <mxGeometry x="100" y="450" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="u8" value="Classroom" vertex="1" parent="1">
+          <mxGeometry x="500" y="300" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- RELATIONSHIPS -->
+
+        <!-- University -> Department (0..*) -->
+        <mxCell id="e1" edge="1" parent="1" source="u1" target="u5" value="0..*">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l1" vertex="1" parent="e1" value="has_department">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- University -> Student (0..*) -->
+        <mxCell id="e2" edge="1" parent="1" source="u1" target="u2" value="0..*">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l2" vertex="1" parent="e2" value="enrolls">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Student -> Enrollment (0..*) -->
+        <mxCell id="e3" edge="1" parent="1" source="u2" target="u6" value="0..*">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l3" vertex="1" parent="e3" value="has_enrollment">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Enrollment -> Course (1) -->
+        <mxCell id="e4" edge="1" parent="1" source="u6" target="u4" value="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l4" vertex="1" parent="e4" value="for_course">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Course -> Professor (1) -->
+        <mxCell id="e5" edge="1" parent="1" source="u4" target="u3" value="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l5" vertex="1" parent="e5" value="taught_by">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Course -> Classroom (1) -->
+        <mxCell id="e6" edge="1" parent="1" source="u4" target="u8" value="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l6" vertex="1" parent="e6" value="held_in">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Professor -> Department (1) -->
+        <mxCell id="e7" edge="1" parent="1" source="u3" target="u5" value="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l7" vertex="1" parent="e7" value="belongs_to">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Student -> Transcript (1) -->
+        <mxCell id="e8" edge="1" parent="1" source="u2" target="u7" value="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l8" vertex="1" parent="e8" value="has_transcript">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
